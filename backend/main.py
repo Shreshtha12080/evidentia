@@ -112,7 +112,7 @@ async def configuration() -> dict[str, Any]:
     return {
         "gemini_configured": gemini_configured,
         "provider": "Gemini",
-        "model": os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip(),
+        "model": os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip(),
         "setup_instruction": (
             "Open backend/.env and replace add_your_key_here with your GEMINI_API_KEY, then restart the backend."
             if not gemini_configured
