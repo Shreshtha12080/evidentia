@@ -19,7 +19,7 @@ class GeminiConfigurationError(RuntimeError):
 class GeminiProvider:
     def __init__(self) -> None:
         self.api_key = configured_api_key()
-        self.model = os.getenv("GEMINI_MODEL", "gemini-3.8-flash").strip()
+        self.model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
         if not self.api_key:
             raise GeminiConfigurationError(
                 "Gemini is not configured. Open backend/.env, replace add_your_key_here with your GEMINI_API_KEY, and restart the backend."
