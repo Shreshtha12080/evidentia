@@ -29,26 +29,26 @@ import {
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
 const solutionLinks = [
-  { title: "Literature review", copy: "Find and organise the studies that matter.", icon: FileSearch },
-  { title: "Evidence synthesis", copy: "Connect findings with their original sources.", icon: Layers3 },
-  { title: "Contradiction detection", copy: "Understand where results diverge and why.", icon: GitCompareArrows },
-  { title: "Research gap discovery", copy: "See what the evidence has yet to answer.", icon: CircleHelp },
+  { title: "Literature review", copy: "Find and organise the studies that matter.", icon: FileSearch, href: "/solutions/literature-review" },
+  { title: "Evidence synthesis", copy: "Connect findings with their original sources.", icon: Layers3, href: "/solutions/evidence-synthesis" },
+  { title: "Contradiction detection", copy: "Understand where results diverge and why.", icon: GitCompareArrows, href: "/solutions/contradiction-detection" },
+  { title: "Research gap discovery", copy: "See what the evidence has yet to answer.", icon: CircleHelp, href: "/solutions/research-gap-discovery" },
 ];
 
 const productLinks = [
-  { title: "Research Workspace", copy: "A guided path from question to evidence.", icon: FlaskConical },
-  { title: "Study Comparator", copy: "Review study details side by side.", icon: GitCompareArrows },
-  { title: "Evidence Map", copy: "Explore topics, years, and study designs.", icon: Network },
-  { title: "Report Builder", copy: "Shape clear, source-linked reports.", icon: FileText },
+  { title: "Research Workspace", copy: "A guided path from question to evidence.", icon: FlaskConical, href: "/products/research-workspace" },
+  { title: "Study Comparator", copy: "Review study details side by side.", icon: GitCompareArrows, href: "/products/study-comparator" },
+  { title: "Evidence Map", copy: "Explore topics, years, and study designs.", icon: Network, href: "/products/evidence-map" },
+  { title: "Report Builder", copy: "Shape clear, source-linked reports.", icon: FileText, href: "/products/report-builder" },
 ];
 
 const siteSearchItems = [
-  { title: "Literature review", detail: "Solution · Find and organise studies", href: "#solutions" },
-  { title: "Evidence synthesis", detail: "Solution · Connect findings to sources", href: "#solutions" },
-  { title: "Research workspace", detail: "Product · A guided evidence journey", href: "#workspace" },
-  { title: "When studies disagree", detail: "Insight · Interpreting evidence", href: "#insights" },
-  { title: "What RAG means for research", detail: "Insight · How the technology works", href: "#insights" },
-  { title: "About Evidentia", detail: "Project · Mission and principles", href: "#about" },
+  { title: "Literature review", detail: "Solution · Find and organise studies", href: "/solutions/literature-review" },
+  { title: "Evidence synthesis", detail: "Solution · Connect findings to sources", href: "/solutions/evidence-synthesis" },
+  { title: "Research workspace", detail: "Product · A guided evidence journey", href: "/workspace" },
+  { title: "When studies disagree", detail: "Insight · Interpreting evidence", href: "/insights/when-studies-disagree" },
+  { title: "What RAG means for research", detail: "Insight · How the technology works", href: "/insights/what-rag-means" },
+  { title: "About Evidentia", detail: "Project · Mission and principles", href: "/about" },
 ];
 
 const agents = [
@@ -142,10 +142,10 @@ function Header() {
           <button className={`nav-item ${openMenu === "products" ? "nav-active" : ""}`} onClick={() => toggleMenu("products")} aria-expanded={openMenu === "products"}>
             Products <ChevronDown size={14} />
           </button>
-          <a className="nav-item" href="#innovations">Innovations</a>
-          <a className="nav-item" href="#insights">Insights</a>
-          <a className="nav-item" href="#about">About</a>
-          <a className="nav-item" href="#footer">Careers</a>
+          <Link className="nav-item" href="/innovations">Innovations</Link>
+          <Link className="nav-item" href="/insights">Insights</Link>
+          <Link className="nav-item" href="/about">About</Link>
+          <Link className="nav-item" href="/careers">Careers</Link>
         </nav>
         <div className="header-actions">
           <button className="icon-button search-toggle" aria-label="Search Evidentia" aria-expanded={searchOpen} title="Search (Ctrl+K)" onClick={() => { setSearchOpen((value) => !value); setOpenMenu(null); }}>
@@ -154,7 +154,7 @@ function Header() {
           <button className="icon-button theme-toggle" aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"} onClick={() => setDarkMode((value) => !value)}>
             {darkMode ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <a className="button button-small button-primary header-cta" href="#try-it">Start research <ArrowUpRight size={15} /></a>
+          <Link className="button button-small button-primary header-cta" href="/workspace">Start research <ArrowUpRight size={15} /></Link>
           <button className="icon-button mobile-menu-button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} onClick={() => setMobileOpen((value) => !value)}>
             {mobileOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
@@ -178,17 +178,17 @@ function Header() {
             <div className="mega-intro">
               <span className="eyebrow">Explore {openMenu}</span>
               <h2>{openMenu === "solutions" ? "Make the evidence easier to work with." : "A workspace built around the source."}</h2>
-              <a href={openMenu === "solutions" ? "#solutions" : "#workspace"} className="text-link">See everything <ArrowRight size={15} /></a>
+              <Link href={openMenu === "solutions" ? "/solutions" : "/products"} className="text-link">See everything <ArrowRight size={15} /></Link>
             </div>
             <div className="mega-links">
               {(openMenu === "solutions" ? solutionLinks : productLinks).map((item) => {
                 const Icon = item.icon;
                 return (
-                  <a className="mega-link" href={openMenu === "solutions" ? "#solutions" : "#workspace"} key={item.title} onClick={() => setOpenMenu(null)}>
+                  <Link className="mega-link" href={item.href} key={item.title} onClick={() => setOpenMenu(null)}>
                     <span className="mega-icon"><Icon size={18} /></span>
                     <span><strong>{item.title}</strong><small>{item.copy}</small></span>
                     <ChevronRight className="mega-chevron" size={16} />
-                  </a>
+                  </Link>
                 );
               })}
             </div>
@@ -201,15 +201,15 @@ function Header() {
           <div className="mobile-menu-scroll">
             <div className="mobile-menu-group">
               <p>Explore</p>
-              {["Solutions", "Products", "Innovations", "Insights", "About", "Careers"].map((item) => (
-                <a key={item} href={item === "Solutions" ? "#solutions" : item === "Products" ? "#workspace" : item === "Careers" ? "#footer" : `#${item.toLowerCase()}`} onClick={() => setMobileOpen(false)}>
+              {[["Solutions", "/solutions"], ["Products", "/products"], ["Innovations", "/innovations"], ["Insights", "/insights"], ["About", "/about"], ["Careers", "/careers"]].map(([item, href]) => (
+                <Link key={item} href={href} onClick={() => setMobileOpen(false)}>
                   {item}<ArrowUpRight size={16} />
-                </a>
+                </Link>
               ))}
             </div>
             <div className="mobile-menu-bottom">
               <p>Research should be traceable, understandable, and open to review.</p>
-              <a className="button button-primary" href="#try-it" onClick={() => setMobileOpen(false)}>Start research <ArrowRight size={16} /></a>
+              <Link className="button button-primary" href="/workspace" onClick={() => setMobileOpen(false)}>Start research <ArrowRight size={16} /></Link>
             </div>
           </div>
         </div>
@@ -305,7 +305,7 @@ function HomePage() {
                 </div>
               ))}
             </div>
-            <div className="pipeline-footnote"><span className="footnote-mark"><Check size={13} /></span><span>Designed for human review, not hands-off conclusions.</span><a href="#about">Our principles <ArrowRight size={14} /></a></div>
+            <div className="pipeline-footnote"><span className="footnote-mark"><Check size={13} /></span><span>Designed for human review, not hands-off conclusions.</span><Link href="/about">Our principles <ArrowRight size={14} /></Link></div>
           </div>
         </section>
 
@@ -356,17 +356,17 @@ function HomePage() {
           <div className="container">
             <div className="section-heading heading-split">
               <div><p className="eyebrow">Explore what you can do</p><h2>Start with the challenge<br /><em>in front of you.</em></h2></div>
-              <a className="text-link section-heading-link" href="#try-it">Explore all solutions <ArrowRight size={15} /></a>
+              <Link className="text-link section-heading-link" href="/solutions">Explore all solutions <ArrowRight size={15} /></Link>
             </div>
             <div className="solution-grid">
               {solutionLinks.map((item, index) => {
                 const Icon = item.icon;
-                return <a className="solution-card" href="#try-it" key={item.title}>
+                return <Link className="solution-card" href={item.href} key={item.title}>
                   <span className={`solution-index solution-index-${index}`}>0{index + 1}</span>
                   <span className="solution-icon"><Icon size={19} /></span>
                   <h3>{item.title}</h3><p>{item.copy}</p>
                   <span className="solution-arrow"><ArrowUpRight size={17} /></span>
-                </a>;
+                </Link>;
               })}
             </div>
           </div>
@@ -374,36 +374,36 @@ function HomePage() {
 
         <section className="insights-section section-pad" id="insights">
           <div className="container">
-            <div className="insights-heading"><div><p className="eyebrow">Notes on the evidence</p><h2>For the curious <em>reader.</em></h2></div><a className="text-link" href="#footer">More perspectives <ArrowRight size={15} /></a></div>
+            <div className="insights-heading"><div><p className="eyebrow">Notes on the evidence</p><h2>For the curious <em>reader.</em></h2></div><Link className="text-link" href="/insights">More perspectives <ArrowRight size={15} /></Link></div>
             <div className="insight-grid">
-              <a className="insight-card insight-card-featured" href="#footer">
+              <Link className="insight-card insight-card-featured" href="/insights/reading-systematic-reviews">
                 <div className="insight-art insight-art-review"><div className="mini-paper"><i /><i /><i /><b /></div><div className="mini-paper mini-paper-side"><i /><i /><i /></div><span className="art-orbit orbit-a" /><span className="art-orbit orbit-b" /></div>
                 <div className="insight-meta"><span>READING THE EVIDENCE</span><span>6 MIN READ</span></div>
                 <h3>Reading a systematic review: what to look for beyond the abstract</h3><span className="insight-read">Explore the idea <ArrowRight size={14} /></span>
-              </a>
-              <a className="insight-card" href="#footer">
+              </Link>
+              <Link className="insight-card" href="/insights/when-studies-disagree">
                 <div className="insight-art insight-art-conflict"><div className="conflict-line conflict-line-one"><i /><i /><i /><i /></div><div className="conflict-line conflict-line-two"><i /><i /><i /><i /></div><span className="conflict-center" /></div>
                 <div className="insight-meta"><span>INTERPRETING STUDIES</span><span>5 MIN READ</span></div>
                 <h3>When studies disagree, the differences matter</h3><span className="insight-read">Explore the idea <ArrowRight size={14} /></span>
-              </a>
-              <a className="insight-card" href="#footer">
+              </Link>
+              <Link className="insight-card" href="/insights/what-rag-means">
                 <div className="insight-art insight-art-rag"><div className="rag-node node-a"><FileText size={13} /></div><div className="rag-node node-b"><Search size={14} /></div><div className="rag-node node-c"><Sparkles size={13} /></div><div className="rag-link rag-link-a" /><div className="rag-link rag-link-b" /><div className="rag-link rag-link-c" /></div>
                 <div className="insight-meta"><span>HOW IT WORKS</span><span>4 MIN READ</span></div>
                 <h3>What retrieval-augmented generation means for research</h3><span className="insight-read">Explore the idea <ArrowRight size={14} /></span>
-              </a>
+              </Link>
             </div>
           </div>
         </section>
 
         <section className="closing-section">
-          <div className="container closing-inner"><div className="closing-mark"><Logo /></div><div className="closing-copy"><p className="eyebrow">A more considered way through the literature</p><h2>Good questions deserve<br /><em>traceable answers.</em></h2></div><a className="button button-light" href="#try-it">Start with a question <ArrowRight size={16} /></a><div className="closing-orbit closing-orbit-one" /><div className="closing-orbit closing-orbit-two" /></div>
+          <div className="container closing-inner"><div className="closing-mark"><Logo /></div><div className="closing-copy"><p className="eyebrow">A more considered way through the literature</p><h2>Good questions deserve<br /><em>traceable answers.</em></h2></div><Link className="button button-light" href="/workspace">Start with a question <ArrowRight size={16} /></Link><div className="closing-orbit closing-orbit-one" /><div className="closing-orbit closing-orbit-two" /></div>
         </section>
       </main>
       <footer className="site-footer" id="footer">
         <div className="container footer-main">
-          <div className="footer-brand" id="about"><Logo /><p>A clearer path through medical evidence. Built to keep the source in view.</p><a className="footer-contact" href="mailto:hello@evidentia.example">Get in touch <ArrowUpRight size={14} /></a></div>
-          <div className="footer-links-col"><span className="footer-heading">EXPLORE</span><a href="#solutions">Solutions</a><a href="#workspace">Products</a><a href="#innovations">Innovations</a><a href="#insights">Insights</a></div>
-          <div className="footer-links-col"><span className="footer-heading">EVIDENTIA</span><a href="#about">About the project</a><a href="#footer">Careers & collaborators</a><a href="#try-it">Research workspace</a></div>
+          <div className="footer-brand" id="about"><Logo /><p>A clearer path through medical evidence. Built to keep the source in view.</p><a className="footer-contact" href="https://github.com/Shreshtha12080/evidentia" target="_blank" rel="noreferrer">View the project <ArrowUpRight size={14} /></a></div>
+          <div className="footer-links-col"><span className="footer-heading">EXPLORE</span><Link href="/solutions">Solutions</Link><Link href="/products">Products</Link><Link href="/innovations">Innovations</Link><Link href="/insights">Insights</Link></div>
+          <div className="footer-links-col"><span className="footer-heading">EVIDENTIA</span><Link href="/about">About the project</Link><Link href="/careers">Careers & collaborators</Link><Link href="/workspace">Research workspace</Link></div>
           <div className="footer-note"><span className="footer-heading">OUR COMMITMENT</span><div className="footer-note-mark"><ShieldCheck size={17} /></div><p>Research assistance only.<br /><strong>Not medical advice.</strong></p><span className="footer-source-note">Designed around public research sources.</span></div>
         </div>
         <div className="container footer-bottom"><span>© 2026 Evidentia. An independent student capstone project.</span><span>Thoughtful research. Transparent evidence.</span></div>
