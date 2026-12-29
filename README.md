@@ -1,25 +1,23 @@
 # Evidentia
 
-Clinical research assistance with traceable public evidence. Not medical advice.
+A research workspace for finding and reviewing medical literature with traceable sources. Research assistance only—not medical advice.
 
-[Deploy backend to Render](https://render.com/deploy?repo=https://github.com/Shreshtha12080/evidentia) · [Deploy frontend to Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FShreshtha12080%2Fevidentia&project-name=evidentia&root-directory=frontend)
+## Live
 
-## Local setup
+- Website: https://evidentia-azure.vercel.app
+- Backend (Render): https://evidentia-api-komb.onrender.com
+- API health: https://evidentia-api-komb.onrender.com/api/health
+- website direct link : https://evidentia-azure.vercel.app/workspace
 
-Start the backend from the project root:
+## Run locally
+
+Set `GEMINI_API_KEY` in `backend/.env` for AI synthesis. Never commit this key.
+
+Terminal 1 — backend:
 
 ```powershell
-python -m pip install -r backend\requirements.txt
-Set-Location backend
-python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000
-```
-
-In another terminal:
-
-```powershell
-Set-Location frontend
-npm install
-npm run dev
-```
-
-Set `GEMINI_API_KEY` on Render and `EVIDENTIA_API_URL` on Vercel (the Render API's public URL). Public literature search works without a Gemini key. Never commit secrets.
+cd backend
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
