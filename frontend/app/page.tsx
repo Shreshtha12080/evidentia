@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   ArrowDown,
@@ -369,6 +370,30 @@ function HomePage() {
                 </Link>;
               })}
             </div>
+          </div>
+        </section>
+
+        <section className="research-gallery-section section-pad" aria-labelledby="research-gallery-title">
+          <div className="container">
+            <div className="section-heading heading-split research-gallery-heading">
+              <div><p className="eyebrow">Research in context</p><h2 id="research-gallery-title">People, tools, <em>and evidence.</em></h2></div>
+              <p className="research-gallery-note">Illustrative photography only. These images do not represent study results, partners, or Evidentia team members.</p>
+            </div>
+            <div className="research-gallery-grid">
+              <article className="research-gallery-card">
+                <div className="research-gallery-image"><Image src="/images/clinician-digital.jpg" alt="Clinician using a mobile device" width={960} height={640} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" /></div>
+                <div className="research-gallery-caption"><span>01</span><p>Questions begin with people and the care they need to understand.</p></div>
+              </article>
+              <article className="research-gallery-card">
+                <div className="research-gallery-image"><Image src="/images/research-lab.jpg" alt="Laboratory glassware arranged on a research bench" width={960} height={640} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" /></div>
+                <div className="research-gallery-caption"><span>02</span><p>Methods and context matter when reading across research.</p></div>
+              </article>
+              <article className="research-gallery-card">
+                <div className="research-gallery-image"><Image src="/images/clinical-workspace.jpg" alt="Stethoscope beside a laptop used for clinical work" width={960} height={640} sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 33vw" /></div>
+                <div className="research-gallery-caption"><span>03</span><p>Evidence is a starting point for careful human review.</p></div>
+              </article>
+            </div>
+            <p className="research-gallery-credit">Illustrative photos from <a href="https://unsplash.com/license" target="_blank" rel="noreferrer">Unsplash, under its free-use license</a>.</p>
           </div>
         </section>
 
